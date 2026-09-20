@@ -1,0 +1,192 @@
+<div class="dashboard-page">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L5 21V3Z" fill="url(#dbGrad)"/><defs><linearGradient id="dbGrad" x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#A855F7"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+      </div>
+      <span>SolView</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item" [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" [class.active]="activeTab() === 'products'" (click)="setTab('products')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        Products
+      </button>
+      <button class="nav-item" [class.active]="activeTab() === 'analytics'" (click)="setTab('analytics')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Analytics
+      </button>
+      <button class="nav-item" [class.active]="activeTab() === 'community'" (click)="setTab('community')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Community
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="creator-profile">
+        <div class="cp-avatar">K</div>
+        <div class="cp-info">
+          <div class="cp-name">KaiClips</div>
+          <div class="cp-plan badge badge-purple">Pro Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-main">
+    <!-- Top Bar -->
+    <div class="dash-topbar">
+      <div>
+        <h1 class="dash-title font-jakarta">
+          @if (activeTab() === 'overview') { Dashboard Overview }
+          @if (activeTab() === 'products') { My Products }
+          @if (activeTab() === 'analytics') { Analytics }
+          @if (activeTab() === 'community') { Community }
+        </h1>
+        <p class="dash-subtitle">Welcome back, KaiClips 👋</p>
+      </div>
+      <button class="btn-primary add-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Product
+      </button>
+    </div>
+
+    @if (activeTab() === 'overview') {
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-card surface-card" [class]="'stat-' + stat.color">
+            <div class="stat-top">
+              <div class="stat-icon">{{ stat.icon }}</div>
+              <span class="stat-change" [class.up]="stat.up" [class.down]="!stat.up">
+                @if (stat.up) {
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                }
+                {{ stat.change }}
+              </span>
+            </div>
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        }
+      </div>
+
+      <!-- Charts + Recent Sales -->
+      <div class="dash-grid">
+        <!-- Earnings Chart -->
+        <div class="chart-card surface-card">
+          <div class="chart-header">
+            <h3>Earnings Overview</h3>
+            <span class="chart-badge badge badge-green">+32% this month</span>
+          </div>
+          <div class="bar-chart">
+            @for (d of earningsData; track d.month) {
+              <div class="bar-col">
+                <div class="bar-wrap">
+                  <div class="bar" [style.height.%]="getBarHeight(d.value)" [title]="'$' + d.value">
+                    <div class="bar-tooltip">${{ d.value }}</div>
+                  </div>
+                </div>
+                <span class="bar-month">{{ d.month }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Recent Sales -->
+        <div class="sales-card surface-card">
+          <div class="chart-header">
+            <h3>Recent Sales</h3>
+            <a href="#" class="view-all">View all</a>
+          </div>
+          <div class="sales-list">
+            @for (sale of recentSales; track sale.buyer) {
+              <div class="sale-row">
+                <div class="sale-avatar" [style.background]="sale.color">{{ sale.avatar }}</div>
+                <div class="sale-info">
+                  <div class="sale-buyer">{{ sale.buyer }}</div>
+                  <div class="sale-product">{{ sale.product }}</div>
+                </div>
+                <div class="sale-right">
+                  <div class="sale-amount">{{ sale.amount }}</div>
+                  <div class="sale-time">{{ sale.time }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (activeTab() === 'products') {
+      <div class="products-section">
+        <div class="products-table surface-card">
+          <div class="table-header">
+            <span>Product Name</span>
+            <span>Type</span>
+            <span>Price</span>
+            <span>Sales</span>
+            <span>Rating</span>
+            <span>Status</span>
+          </div>
+          @for (p of products; track p.name) {
+            <div class="table-row">
+              <span class="prod-name">{{ p.name }}</span>
+              <span><span class="badge badge-purple">{{ p.type }}</span></span>
+              <span class="prod-price">{{ p.price }}</span>
+              <span class="prod-sales">{{ p.sales }}</span>
+              <span class="prod-rating">{{ p.rating > 0 ? p.rating + '★' : '—' }}</span>
+              <span>
+                <span class="status-pill" [class.active]="p.status === 'active'" [class.draft]="p.status === 'draft'">{{ p.status }}</span>
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (activeTab() === 'analytics') {
+      <div class="analytics-section">
+        <div class="analytics-cards">
+          @for (stat of stats; track stat.label) {
+            <div class="a-card surface-card">
+              <div class="a-icon">{{ stat.icon }}</div>
+              <div class="a-value">{{ stat.value }}</div>
+              <div class="a-label">{{ stat.label }}</div>
+              <div class="a-change" [class.up]="stat.up">{{ stat.change }} vs last month</div>
+            </div>
+          }
+        </div>
+        <div class="analytics-note surface-card">
+          <span>📊</span>
+          <div>
+            <strong>Advanced analytics coming soon.</strong>
+            <p>Detailed audience insights, traffic sources, and conversion funnels are being built.</p>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (activeTab() === 'community') {
+      <div class="community-section">
+        <div class="community-card surface-card">
+          <div class="community-icon">🏘️</div>
+          <h3>Clipper Community</h3>
+          <p>Your community has <strong>156 members</strong> paying $15/month.</p>
+          <div class="comm-stats">
+            <div class="cs"><span class="cs-val">156</span><span class="cs-lbl">Members</span></div>
+            <div class="cs"><span class="cs-val">$2,340</span><span class="cs-lbl">Monthly MRR</span></div>
+            <div class="cs"><span class="cs-val">4.7★</span><span class="cs-lbl">Rating</span></div>
+          </div>
+          <button class="btn-primary" style="margin-top:8px">Manage Community</button>
+        </div>
+      </div>
+    }
+  </main>
+</div>

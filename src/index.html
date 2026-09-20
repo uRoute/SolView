@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>SolView — The Platform Built for Clippers</title>
+  <meta name="description" content="SolView is the ultimate marketplace for clippers and content creators. Sell your clipping services, courses, and communities in minutes.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="SolView — The Platform Built for Clippers">
+  <meta property="og:description" content="Sell your clipping services, courses, and communities. Join 12,000+ creators already earning on SolView.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Inline theme script — runs BEFORE render to prevent flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('solview-theme') || localStorage.getItem('cliphub-theme');
+      const theme = saved === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
