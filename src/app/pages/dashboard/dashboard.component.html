@@ -5,188 +5,544 @@
       <div class="brand-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L5 21V3Z" fill="url(#dbGrad)"/><defs><linearGradient id="dbGrad" x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#A855F7"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
       </div>
-      <span>SolView</span>
+      <span>{{ 'dash.hubTitle' | translate }}</span>
     </div>
 
     <nav class="sidebar-nav">
       <button class="nav-item" [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        Overview
+        {{ 'dash.overview' | translate }}
       </button>
       <button class="nav-item" [class.active]="activeTab() === 'products'" (click)="setTab('products')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
-        Products
+        {{ 'dash.myProducts' | translate }}
+      </button>
+      <button class="nav-item" [class.active]="activeTab() === 'orders'" (click)="setTab('orders')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        {{ 'dash.ordersSales' | translate }}
       </button>
       <button class="nav-item" [class.active]="activeTab() === 'analytics'" (click)="setTab('analytics')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Analytics
+        {{ 'dash.analytics' | translate }}
       </button>
       <button class="nav-item" [class.active]="activeTab() === 'community'" (click)="setTab('community')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Community
+        {{ 'dash.community' | translate }}
       </button>
+      <button class="nav-item" [class.active]="activeTab() === 'settings'" (click)="setTab('settings')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        {{ 'dash.profilePlan' | translate }}
+      </button>
+
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin" class="nav-item admin-shortcut">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          {{ 'nav.adminPanel' | translate }} {{ i18n.isRtl() ? '←' : '→' }}
+        </a>
+      }
     </nav>
 
-    <div class="sidebar-footer">
-      <div class="creator-profile">
-        <div class="cp-avatar">K</div>
-        <div class="cp-info">
-          <div class="cp-name">KaiClips</div>
-          <div class="cp-plan badge badge-purple">Pro Plan</div>
+    @if (auth.currentUser(); as user) {
+      <div class="sidebar-footer">
+        <div class="creator-profile">
+          <div class="cp-avatar" [style.background]="user.avatarColor">{{ user.avatar }}</div>
+          <div class="cp-info">
+            <div class="cp-name">{{ user.name }}</div>
+            <div class="cp-badges">
+              <span class="badge badge-purple">{{ i18n.translatePlan(user.plan) }}</span>
+              <span class="badge" [class.badge-admin]="user.role === 'admin'" [class.badge-cyan]="user.role === 'user'">
+                {{ (user.role === 'admin' ? 'role.admin' : 'role.user') | translate }}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    }
   </aside>
 
   <!-- Main Content -->
   <main class="dash-main">
+    <!-- Mobile Tabs -->
+    <div class="mobile-dash-tabs">
+      <button [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">{{ 'dash.overview' | translate }}</button>
+      <button [class.active]="activeTab() === 'products'" (click)="setTab('products')">{{ 'dash.myProducts' | translate }}</button>
+      <button [class.active]="activeTab() === 'orders'" (click)="setTab('orders')">{{ 'dash.ordersSales' | translate }}</button>
+      <button [class.active]="activeTab() === 'analytics'" (click)="setTab('analytics')">{{ 'dash.analytics' | translate }}</button>
+      <button [class.active]="activeTab() === 'community'" (click)="setTab('community')">{{ 'dash.community' | translate }}</button>
+      <button [class.active]="activeTab() === 'settings'" (click)="setTab('settings')">{{ 'dash.settings' | translate }}</button>
+    </div>
+
     <!-- Top Bar -->
     <div class="dash-topbar">
       <div>
         <h1 class="dash-title font-jakarta">
-          @if (activeTab() === 'overview') { Dashboard Overview }
-          @if (activeTab() === 'products') { My Products }
-          @if (activeTab() === 'analytics') { Analytics }
-          @if (activeTab() === 'community') { Community }
+          @if (activeTab() === 'overview') { {{ 'dash.overviewTitle' | translate }} }
+          @if (activeTab() === 'products') { {{ 'dash.myProducts' | translate }} }
+          @if (activeTab() === 'orders') { {{ 'dash.ordersSales' | translate }} }
+          @if (activeTab() === 'analytics') { {{ 'dash.analytics' | translate }} }
+          @if (activeTab() === 'community') { {{ 'dash.communityTitle' | translate }} }
+          @if (activeTab() === 'settings') { {{ 'dash.settingsTitle' | translate }} }
         </h1>
-        <p class="dash-subtitle">Welcome back, KaiClips 👋</p>
+        <p class="dash-subtitle">
+          {{ 'dash.welcome' | translate }} {{ auth.currentUser()?.name }} 👋
+          @if (auth.currentUser()?.verified) { · {{ 'dash.verifiedCreator' | translate }} ✓ }
+        </p>
       </div>
-      <button class="btn-primary add-btn">
+      <button type="button" class="btn-primary add-btn" (click)="openCreateModal()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Add Product
+        {{ 'dash.addProduct' | translate }}
       </button>
     </div>
 
+    <!-- OVERVIEW TAB -->
     @if (activeTab() === 'overview') {
-      <!-- Stats Grid -->
-      <div class="stats-grid">
-        @for (stat of stats; track stat.label) {
-          <div class="stat-card surface-card" [class]="'stat-' + stat.color">
+      @if (dashData(); as data) {
+        <div class="stats-grid">
+          <div class="stat-card surface-card">
             <div class="stat-top">
-              <div class="stat-icon">{{ stat.icon }}</div>
-              <span class="stat-change" [class.up]="stat.up" [class.down]="!stat.up">
-                @if (stat.up) {
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
-                }
-                {{ stat.change }}
-              </span>
+              <div class="stat-icon">💰</div>
+              <span class="stat-change up">{{ 'dash.net' | translate }}</span>
             </div>
-            <div class="stat-value">{{ stat.value }}</div>
-            <div class="stat-label">{{ stat.label }}</div>
+            <div class="stat-value">${{ data.stats.totalEarnings | number: '1.0-2' }}</div>
+            <div class="stat-label">{{ 'dash.totalNetEarnings' | translate }}</div>
+          </div>
+          <div class="stat-card surface-card">
+            <div class="stat-top">
+              <div class="stat-icon">👥</div>
+              <span class="stat-change up">{{ data.stats.totalOrdersSold }} {{ 'dash.orders' | translate }}</span>
+            </div>
+            <div class="stat-value">{{ data.stats.activeCustomers }}</div>
+            <div class="stat-label">{{ 'dash.uniqueCustomers' | translate }}</div>
+          </div>
+          <div class="stat-card surface-card">
+            <div class="stat-top">
+              <div class="stat-icon">📦</div>
+              <span class="stat-change up">{{ data.stats.activeProducts }} {{ 'dash.active' | translate }}</span>
+            </div>
+            <div class="stat-value">{{ data.stats.productsListed }}</div>
+            <div class="stat-label">{{ 'dash.productsListed' | translate }}</div>
+          </div>
+          <div class="stat-card surface-card">
+            <div class="stat-top">
+              <div class="stat-icon">⭐</div>
+              <span class="stat-change up">{{ data.stats.totalPurchases }} {{ 'dash.bought' | translate }}</span>
+            </div>
+            <div class="stat-value">{{ data.stats.avgRating > 0 ? data.stats.avgRating + '★' : ('landing.new' | translate) }}</div>
+            <div class="stat-label">{{ 'dash.avgRating' | translate }}</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="chart-card surface-card">
+            <div class="chart-header">
+              <h3>{{ 'dash.earningsChart' | translate }}</h3>
+              <span class="chart-badge badge badge-green">{{ 'dash.liveData' | translate }}</span>
+            </div>
+            <div class="bar-chart">
+              @for (d of data.earningsByMonth; track d.month) {
+                <div class="bar-col">
+                  <div class="bar-wrap">
+                    <div class="bar" [style.height.%]="getBarHeight(d.value)" [title]="'$' + d.value">
+                      <div class="bar-tooltip">${{ d.value }}</div>
+                    </div>
+                  </div>
+                  <span class="bar-month">{{ d.month }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="sales-card surface-card">
+            <div class="chart-header">
+              <h3>{{ 'dash.recentSales' | translate }}</h3>
+              <button type="button" class="view-all-btn" (click)="setTab('orders')">{{ 'dash.viewAll' | translate }}</button>
+            </div>
+            @if (data.recentSales.length === 0) {
+              <p class="empty-inline">{{ 'dash.noSalesYet' | translate }}</p>
+            } @else {
+              <div class="sales-list">
+                @for (sale of data.recentSales; track sale._id) {
+                  <div class="sale-row">
+                    <div class="sale-avatar" [style.background]="sale.color">{{ sale.avatar }}</div>
+                    <div class="sale-info">
+                      <div class="sale-buyer">{{ sale.buyer }}</div>
+                      <div class="sale-product">{{ sale.product }}</div>
+                    </div>
+                    <div class="sale-right">
+                      <div class="sale-amount">+${{ sale.netAmount }}</div>
+                      <div class="sale-time">{{ sale.createdAt | date: 'shortDate' }}</div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="surface-card empty-panel">{{ 'dash.loadingOverview' | translate }}</div>
+      }
+    }
+
+    <!-- PRODUCTS TAB -->
+    @if (activeTab() === 'products') {
+      <div class="products-section">
+        @if (myProducts().length === 0) {
+          <div class="surface-card empty-panel">
+            <h3>{{ 'dash.noProductsTitle' | translate }}</h3>
+            <p>{{ 'dash.noProductsDesc' | translate }}</p>
+            <button type="button" class="btn-primary" (click)="openCreateModal()">{{ 'dash.createFirstProduct' | translate }}</button>
+          </div>
+        } @else {
+          <div class="products-table surface-card">
+            <div class="table-header prod-cols">
+              <span>{{ 'dash.colProduct' | translate }}</span>
+              <span>{{ 'dash.colType' | translate }}</span>
+              <span>{{ 'dash.colPrice' | translate }}</span>
+              <span>{{ 'dash.colSales' | translate }}</span>
+              <span>{{ 'dash.colStatus' | translate }}</span>
+              <span>{{ 'dash.colActions' | translate }}</span>
+            </div>
+            @for (p of myProducts(); track p._id) {
+              <div class="table-row prod-cols">
+                <span class="prod-name">
+                  <a [routerLink]="['/product', p._id]" class="prod-link">{{ p.title }}</a>
+                  <small class="prod-cat">{{ i18n.translateCategory(p.category) }}</small>
+                </span>
+                <span><span class="badge badge-purple">{{ i18n.translateType(p.type) }}</span></span>
+                <span class="prod-price">${{ p.price }}{{ i18n.translatePeriod(p.period) }}</span>
+                <span class="prod-sales">{{ p.salesCount }}</span>
+                <span>
+                  <span class="status-pill" [class.active]="p.status === 'active'" [class.draft]="p.status !== 'active'">
+                    {{ i18n.translateStatus(p.status) }}
+                  </span>
+                </span>
+                <span class="row-actions">
+                  <button type="button" class="act-btn" (click)="openEditModal(p)">{{ 'dash.edit' | translate }}</button>
+                  <button type="button" class="act-btn" (click)="toggleProductStatus(p)">
+                    {{ (p.status === 'active' ? 'dash.draft' : 'dash.publish') | translate }}
+                  </button>
+                  <button type="button" class="act-btn danger" (click)="deleteProduct(p)">{{ 'dash.delete' | translate }}</button>
+                </span>
+              </div>
+            }
           </div>
         }
       </div>
-
-      <!-- Charts + Recent Sales -->
-      <div class="dash-grid">
-        <!-- Earnings Chart -->
-        <div class="chart-card surface-card">
-          <div class="chart-header">
-            <h3>Earnings Overview</h3>
-            <span class="chart-badge badge badge-green">+32% this month</span>
-          </div>
-          <div class="bar-chart">
-            @for (d of earningsData; track d.month) {
-              <div class="bar-col">
-                <div class="bar-wrap">
-                  <div class="bar" [style.height.%]="getBarHeight(d.value)" [title]="'$' + d.value">
-                    <div class="bar-tooltip">${{ d.value }}</div>
-                  </div>
-                </div>
-                <span class="bar-month">{{ d.month }}</span>
-              </div>
-            }
-          </div>
-        </div>
-
-        <!-- Recent Sales -->
-        <div class="sales-card surface-card">
-          <div class="chart-header">
-            <h3>Recent Sales</h3>
-            <a href="#" class="view-all">View all</a>
-          </div>
-          <div class="sales-list">
-            @for (sale of recentSales; track sale.buyer) {
-              <div class="sale-row">
-                <div class="sale-avatar" [style.background]="sale.color">{{ sale.avatar }}</div>
-                <div class="sale-info">
-                  <div class="sale-buyer">{{ sale.buyer }}</div>
-                  <div class="sale-product">{{ sale.product }}</div>
-                </div>
-                <div class="sale-right">
-                  <div class="sale-amount">{{ sale.amount }}</div>
-                  <div class="sale-time">{{ sale.time }}</div>
-                </div>
-              </div>
-            }
-          </div>
-        </div>
-      </div>
     }
 
-    @if (activeTab() === 'products') {
-      <div class="products-section">
-        <div class="products-table surface-card">
-          <div class="table-header">
-            <span>Product Name</span>
-            <span>Type</span>
-            <span>Price</span>
-            <span>Sales</span>
-            <span>Rating</span>
-            <span>Status</span>
-          </div>
-          @for (p of products; track p.name) {
-            <div class="table-row">
-              <span class="prod-name">{{ p.name }}</span>
-              <span><span class="badge badge-purple">{{ p.type }}</span></span>
-              <span class="prod-price">{{ p.price }}</span>
-              <span class="prod-sales">{{ p.sales }}</span>
-              <span class="prod-rating">{{ p.rating > 0 ? p.rating + '★' : '—' }}</span>
-              <span>
-                <span class="status-pill" [class.active]="p.status === 'active'" [class.draft]="p.status === 'draft'">{{ p.status }}</span>
-              </span>
+    <!-- ORDERS TAB -->
+    @if (activeTab() === 'orders') {
+      <div class="sub-tabs">
+        <button [class.active]="ordersSubTab() === 'sales'" (click)="ordersSubTab.set('sales')">
+          {{ 'dash.mySales' | translate }} ({{ mySales().length }})
+        </button>
+        <button [class.active]="ordersSubTab() === 'purchases'" (click)="ordersSubTab.set('purchases')">
+          {{ 'dash.myPurchases' | translate }} ({{ myPurchases().length }})
+        </button>
+      </div>
+
+      @if (ordersSubTab() === 'sales') {
+        @if (mySales().length === 0) {
+          <div class="surface-card empty-panel">{{ 'dash.noCustomerOrders' | translate }}</div>
+        } @else {
+          <div class="products-table surface-card">
+            <div class="table-header order-cols">
+              <span>{{ 'dash.colProduct' | translate }}</span>
+              <span>{{ 'dash.colBuyer' | translate }}</span>
+              <span>{{ 'dash.colGrossNet' | translate }}</span>
+              <span>{{ 'dash.colStatus' | translate }}</span>
+              <span>{{ 'dash.colDate' | translate }}</span>
             </div>
-          }
-        </div>
-      </div>
+            @for (o of mySales(); track o._id) {
+              <div class="table-row order-cols">
+                <span class="prod-name">
+                  {{ o.productTitleSnapshot }}
+                  @if (o.notes) { <small class="prod-cat">"{{ o.notes }}"</small> }
+                </span>
+                <span>{{ o.buyer.name }}</span>
+                <span class="prod-price">${{ o.amount }} <small class="net-sub">(${{ o.netAmount }} {{ 'dash.net' | translate }})</small></span>
+                <span><span class="status-pill" [class.active]="o.status === 'completed'" [class.draft]="o.status !== 'completed'">{{ i18n.translateStatus(o.status) }}</span></span>
+                <span>{{ o.createdAt | date: 'mediumDate' }}</span>
+              </div>
+            }
+          </div>
+        }
+      } @else {
+        @if (myPurchases().length === 0) {
+          <div class="surface-card empty-panel">
+            <h3>{{ 'dash.noPurchasesTitle' | translate }}</h3>
+            <p>{{ 'dash.noPurchasesDesc' | translate }}</p>
+            <a routerLink="/explore" class="btn-primary">{{ 'dash.exploreMarketplace' | translate }}</a>
+          </div>
+        } @else {
+          <div class="products-table surface-card">
+            <div class="table-header order-cols">
+              <span>{{ 'dash.colProduct' | translate }}</span>
+              <span>{{ 'dash.colCreator' | translate }}</span>
+              <span>{{ 'dash.colAmountPaid' | translate }}</span>
+              <span>{{ 'dash.colStatus' | translate }}</span>
+              <span>{{ 'dash.colDate' | translate }}</span>
+            </div>
+            @for (o of myPurchases(); track o._id) {
+              <div class="table-row order-cols">
+                <span class="prod-name">
+                  @if (o.product) {
+                    <a [routerLink]="['/product', o.product._id]" class="prod-link">{{ o.productTitleSnapshot }}</a>
+                  } @else {
+                    {{ o.productTitleSnapshot }}
+                  }
+                </span>
+                <span>{{ o.seller.name }}</span>
+                <span class="prod-price">${{ o.amount }}</span>
+                <span><span class="status-pill" [class.active]="o.status === 'completed'" [class.draft]="o.status !== 'completed'">{{ i18n.translateStatus(o.status) }}</span></span>
+                <span>{{ o.createdAt | date: 'mediumDate' }}</span>
+              </div>
+            }
+          </div>
+        }
+      }
     }
 
-    @if (activeTab() === 'analytics') {
+    <!-- ANALYTICS TAB -->
+    @if (activeTab() === 'analytics' && dashData(); as data) {
       <div class="analytics-section">
         <div class="analytics-cards">
-          @for (stat of stats; track stat.label) {
-            <div class="a-card surface-card">
-              <div class="a-icon">{{ stat.icon }}</div>
-              <div class="a-value">{{ stat.value }}</div>
-              <div class="a-label">{{ stat.label }}</div>
-              <div class="a-change" [class.up]="stat.up">{{ stat.change }} vs last month</div>
-            </div>
-          }
+          <div class="a-card surface-card">
+            <div class="a-icon">💵</div>
+            <div class="a-value">${{ data.stats.grossSales | number: '1.0-2' }}</div>
+            <div class="a-label">{{ 'dash.grossRevenue' | translate }}</div>
+          </div>
+          <div class="a-card surface-card">
+            <div class="a-icon">🏦</div>
+            <div class="a-value">${{ data.stats.totalEarnings | number: '1.0-2' }}</div>
+            <div class="a-label">{{ 'dash.netPayouts' | translate }}</div>
+          </div>
+          <div class="a-card surface-card">
+            <div class="a-icon">📉</div>
+            <div class="a-value">${{ data.stats.totalFees | number: '1.0-2' }}</div>
+            <div class="a-label">{{ 'dash.platformFees' | translate }} ({{ i18n.translatePlan(auth.currentUser()?.plan || 'Free') }})</div>
+          </div>
+          <div class="a-card surface-card">
+            <div class="a-icon">🏘️</div>
+            <div class="a-value">${{ data.stats.communityMRR | number: '1.0-0' }}</div>
+            <div class="a-label">{{ 'dash.estCommunityMrr' | translate }}</div>
+          </div>
         </div>
-        <div class="analytics-note surface-card">
-          <span>📊</span>
+
+        <div class="surface-card analytics-note">
+          <span>⚡</span>
           <div>
-            <strong>Advanced analytics coming soon.</strong>
-            <p>Detailed audience insights, traffic sources, and conversion funnels are being built.</p>
+            <strong>{{ 'dash.yourCurrentPlan' | translate }} {{ i18n.translatePlan(auth.currentUser()?.plan || 'Free') }}</strong>
+            <p>{{ 'dash.planNote' | translate }}</p>
           </div>
         </div>
       </div>
     }
 
+    <!-- COMMUNITY TAB -->
     @if (activeTab() === 'community') {
-      <div class="community-section">
-        <div class="community-card surface-card">
-          <div class="community-icon">🏘️</div>
-          <h3>Clipper Community</h3>
-          <p>Your community has <strong>156 members</strong> paying $15/month.</p>
-          <div class="comm-stats">
-            <div class="cs"><span class="cs-val">156</span><span class="cs-lbl">Members</span></div>
-            <div class="cs"><span class="cs-val">$2,340</span><span class="cs-lbl">Monthly MRR</span></div>
-            <div class="cs"><span class="cs-val">4.7★</span><span class="cs-lbl">Rating</span></div>
+      <div class="community-feed-layout">
+        <form class="surface-card composer-card" (ngSubmit)="createPost()">
+          <h3>{{ 'dash.postToCommunity' | translate }}</h3>
+          <div class="composer-row">
+            <input
+              type="text"
+              name="postTitle"
+              [(ngModel)]="postTitle"
+              [placeholder]="'dash.postHeadline' | translate"
+              required
+            />
+            <select name="postCategory" [(ngModel)]="postCategory">
+              <option value="Discussion">{{ 'dash.catDiscussion' | translate }}</option>
+              <option value="Tip">{{ 'dash.catTip' | translate }}</option>
+              <option value="Showcase">{{ 'dash.catShowcase' | translate }}</option>
+              <option value="Announcement">{{ 'dash.catAnnouncement' | translate }}</option>
+            </select>
           </div>
-          <button class="btn-primary" style="margin-top:8px">Manage Community</button>
+          <textarea
+            name="postContent"
+            [(ngModel)]="postContent"
+            rows="3"
+            [placeholder]="'dash.postPlaceholder' | translate"
+            required
+          ></textarea>
+          <button type="submit" class="btn-primary" [disabled]="posting()">
+            {{ (posting() ? 'dash.publishing' : 'dash.publishPost') | translate }}
+          </button>
+        </form>
+
+        <div class="posts-stack">
+          @for (post of posts(); track post._id) {
+            <article class="surface-card post-card" [class.pinned-post]="post.pinned">
+              <div class="post-head">
+                <div class="sale-avatar" [style.background]="post.author.avatarColor">{{ post.author.avatar }}</div>
+                <div class="post-author">
+                  <div class="post-name">
+                    {{ post.author.name }}
+                    @if (post.author.role === 'admin') {
+                      <span class="badge badge-admin">{{ 'role.admin' | translate }}</span>
+                    }
+                  </div>
+                  <div class="post-date">{{ post.createdAt | date: 'medium' }}</div>
+                </div>
+                <div class="post-badges">
+                  @if (post.pinned) { <span class="badge badge-green">{{ 'dash.pinned' | translate }}</span> }
+                  <span class="badge badge-purple">{{ ('dash.cat' + post.category) | translate }}</span>
+                </div>
+              </div>
+              <h4 class="post-title">{{ post.title }}</h4>
+              <p class="post-body">{{ post.content }}</p>
+              <div class="post-actions">
+                <button type="button" class="act-btn" [class.liked]="hasLiked(post)" (click)="toggleLike(post)">
+                  ♥ {{ post.likes.length }}
+                </button>
+                @if (auth.isAdmin()) {
+                  <button type="button" class="act-btn" (click)="togglePinPost(post)">
+                    {{ (post.pinned ? 'dash.unpin' : 'dash.pin') | translate }}
+                  </button>
+                }
+                @if (canDeletePost(post)) {
+                  <button type="button" class="act-btn danger" (click)="deletePost(post)">{{ 'dash.delete' | translate }}</button>
+                }
+              </div>
+            </article>
+          }
         </div>
       </div>
+    }
+
+    <!-- SETTINGS TAB -->
+    @if (activeTab() === 'settings') {
+      <form class="surface-card settings-card" (ngSubmit)="saveProfile()">
+        <h3>{{ 'dash.accountSettings' | translate }}</h3>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>{{ 'auth.displayName' | translate }}</label>
+            <input type="text" name="profileName" [(ngModel)]="profileName" required />
+          </div>
+          <div class="field">
+            <label>{{ 'dash.username' | translate }}</label>
+            <input type="text" name="profileUsername" [(ngModel)]="profileUsername" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>{{ 'dash.bio' | translate }}</label>
+          <textarea name="profileBio" [(ngModel)]="profileBio" rows="3" [placeholder]="'dash.bioPlaceholder' | translate"></textarea>
+        </div>
+        <div class="field">
+          <label>{{ 'dash.avatarColor' | translate }}</label>
+          <div class="color-swatches">
+            @for (c of avatarColors; track c) {
+              <button
+                type="button"
+                class="swatch"
+                [style.background]="c"
+                [class.selected]="profileColor === c"
+                (click)="profileColor = c"
+              ></button>
+            }
+          </div>
+        </div>
+        <div class="field">
+          <label>{{ 'dash.subscriptionPlan' | translate }}</label>
+          <div class="plan-row">
+            @for (pl of plans; track pl) {
+              <button
+                type="button"
+                class="plan-btn"
+                [class.selected]="profilePlan === pl"
+                (click)="profilePlan = pl"
+              >
+                {{ i18n.translatePlan(pl) }}
+              </button>
+            }
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="savingProfile()">
+          {{ (savingProfile() ? 'dash.saving' : 'dash.saveChanges') | translate }}
+        </button>
+      </form>
     }
   </main>
 </div>
+
+<!-- Product Create/Edit Modal -->
+@if (showProductModal()) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-card surface-card" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h2>{{ (editingProductId() ? 'dash.editProduct' : 'dash.createListing') | translate }}</h2>
+        <button type="button" class="close-x" (click)="closeModal()">&times;</button>
+      </div>
+      <form class="modal-form" (ngSubmit)="saveProduct()">
+        <div class="field">
+          <label>{{ 'dash.listingTitle' | translate }}</label>
+          <input type="text" name="title" [(ngModel)]="productForm.title" required placeholder="Valorant Viral Clip Bundle" />
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>{{ 'dash.colType' | translate }}</label>
+            <select name="type" [(ngModel)]="productForm.type">
+              <option value="Service">{{ 'type.Service' | translate }}</option>
+              <option value="Course">{{ 'type.Course' | translate }}</option>
+              <option value="Community">{{ 'type.Community' | translate }}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>{{ 'detail.category' | translate }}</label>
+            <select name="category" [(ngModel)]="productForm.category">
+              @for (c of categories; track c) {
+                <option [value]="c">{{ i18n.translateCategory(c) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="field">
+            <label>{{ 'dash.priceUsd' | translate }}</label>
+            <input type="number" name="price" [(ngModel)]="productForm.price" min="1" max="10000" required />
+          </div>
+          <div class="field">
+            <label>{{ 'dash.billingPeriod' | translate }}</label>
+            <select name="period" [(ngModel)]="productForm.period">
+              <option value="/mo">{{ 'period./mo' | translate }}</option>
+              <option value="/clip">{{ 'period./clip' | translate }}</option>
+              <option value="/once">{{ 'period./once' | translate }}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>{{ 'dash.colStatus' | translate }}</label>
+            <select name="status" [(ngModel)]="productForm.status">
+              <option value="active">{{ 'status.active' | translate }}</option>
+              <option value="draft">{{ 'status.draft' | translate }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>{{ 'dash.badgeTag' | translate }}</label>
+            <input type="text" name="tag" [(ngModel)]="productForm.tag" placeholder="FPS Gaming" />
+          </div>
+          <div class="field">
+            <label>{{ 'dash.turnaround' | translate }}</label>
+            <input type="text" name="turnaround" [(ngModel)]="productForm.turnaround" placeholder="24 hours" />
+          </div>
+        </div>
+        <div class="field">
+          <label>{{ 'dash.description' | translate }}</label>
+          <textarea name="description" [(ngModel)]="productForm.description" rows="3" required></textarea>
+        </div>
+        <div class="field">
+          <label>{{ 'dash.deliverables' | translate }}</label>
+          <textarea name="deliverables" [(ngModel)]="productForm.deliverablesText" rows="3"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeModal()">{{ 'dash.cancel' | translate }}</button>
+          <button type="submit" class="btn-primary" [disabled]="savingProduct()">
+            {{ savingProduct() ? ('dash.saving' | translate) : ((editingProductId() ? 'dash.saveUpdates' : 'dash.publishListing') | translate) }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

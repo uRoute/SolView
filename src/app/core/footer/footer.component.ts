@@ -1,41 +1,35 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '../i18n/translate.pipe';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
 
-  socials = [
-    { name: 'Twitter/X', href: '#', icon: 'X' },
-    { name: 'Discord', href: '#', icon: 'D' },
-    { name: 'YouTube', href: '#', icon: 'YT' },
-    { name: 'TikTok', href: '#', icon: 'TT' },
-  ];
-
   links = {
     product: [
-      { label: 'Explore', href: '/explore' },
-      { label: 'Pricing', href: '#pricing' },
-      { label: 'Dashboard', href: '/dashboard' },
-      { label: 'Analytics', href: '#' },
+      { key: 'nav.explore', route: '/explore', fragment: undefined },
+      { key: 'nav.pricing', route: '/', fragment: 'pricing' },
+      { key: 'nav.dashboard', route: '/dashboard', fragment: undefined },
+      { key: 'footer.features', route: '/', fragment: 'features' },
     ],
     creators: [
-      { label: 'Start Selling', href: '#' },
-      { label: 'Creator Guide', href: '#' },
-      { label: 'Community', href: '#' },
-      { label: 'Affiliate Program', href: '#' },
+      { key: 'footer.startSelling', route: '/register', fragment: undefined },
+      { key: 'nav.signIn', route: '/login', fragment: undefined },
+      { key: 'footer.gamingClips', route: '/explore', fragment: undefined },
+      { key: 'footer.coursesCommunities', route: '/explore', fragment: undefined },
     ],
     company: [
-      { label: 'About', href: '#' },
-      { label: 'Blog', href: '#' },
-      { label: 'Careers', href: '#' },
-      { label: 'Contact', href: '#' },
+      { key: 'footer.adminPortal', route: '/admin', fragment: undefined },
+      { key: 'footer.creatorDashboard', route: '/dashboard', fragment: undefined },
+      { key: 'footer.marketplace', route: '/explore', fragment: undefined },
+      { key: 'footer.home', route: '/', fragment: undefined },
     ],
   };
 }

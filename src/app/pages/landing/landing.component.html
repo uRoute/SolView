@@ -1,6 +1,5 @@
 <!-- ===================== HERO ===================== -->
 <section class="hero hero-mesh">
-  <!-- Background orbs -->
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
@@ -8,27 +7,23 @@
   <div class="container-xl">
     <div class="hero-content">
       <div class="hero-text">
-        <!-- Badge -->
         <div class="hero-badge animate-fade-in">
           <span class="pulse-dot"></span>
-          12,000+ active creators earning today
+          {{ 'landing.heroBadge' | translate }}
         </div>
 
-        <!-- Headline -->
         <h1 class="hero-title animate-fade-in-up" style="animation-delay:0.1s">
-          The Platform
-          <span class="gradient-text font-jakarta"> Built for Clippers</span>
+          {{ 'landing.heroTitle1' | translate }}
+          <span class="gradient-text font-jakarta"> {{ 'landing.heroTitle2' | translate }}</span>
         </h1>
 
-        <!-- Sub-headline -->
         <p class="hero-desc animate-fade-in-up" style="animation-delay:0.2s">
-          Sell your clipping services, build communities, and launch courses — all in one place. Turn your skills into a thriving business.
+          {{ 'landing.heroDesc' | translate }}
         </p>
 
-        <!-- CTAs -->
         <div class="hero-ctas animate-fade-in-up" style="animation-delay:0.3s">
-          <a routerLink="/dashboard" class="btn-primary hero-cta-main">
-            Start Selling Free
+          <a [routerLink]="auth.isAuthenticated() ? '/dashboard' : '/register'" class="btn-primary hero-cta-main">
+            {{ (auth.isAuthenticated() ? 'landing.openDashboard' : 'landing.startSellingFree') | translate }}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -37,11 +32,10 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
-            Explore Creators
+            {{ 'landing.exploreCreators' | translate }}
           </a>
         </div>
 
-        <!-- Trust indicators -->
         <div class="trust-row animate-fade-in-up" style="animation-delay:0.4s">
           <div class="trust-avatars">
             @for (c of ['M','A','J','K','S']; track c; let i = $index) {
@@ -50,64 +44,61 @@
           </div>
           <div class="trust-text">
             <div class="trust-stars">★★★★★</div>
-            <span>Loved by 12,000+ creators</span>
+            <span>{{ 'landing.lovedBy' | translate }}</span>
           </div>
         </div>
       </div>
 
       <!-- Hero Cards -->
       <div class="hero-cards animate-fade-in" style="animation-delay:0.3s">
-        <!-- Floating card 1 -->
         <div class="hero-card hero-card-main glass-card animate-float">
           <div class="hcard-header">
             <div class="hcard-avatar" style="background:#7C3AED">K</div>
             <div>
               <div class="hcard-name">KaiClips</div>
-              <div class="hcard-role">🎮 FPS Specialist</div>
+              <div class="hcard-role">{{ 'landing.cardRole' | translate }}</div>
             </div>
-            <div class="hcard-badge badge badge-purple">Pro</div>
+            <div class="hcard-badge badge badge-purple">{{ 'plan.Pro' | translate }}</div>
           </div>
           <div class="hcard-stats">
             <div class="hcard-stat">
               <span class="stat-val">$4.2K</span>
-              <span class="stat-lbl">This Month</span>
+              <span class="stat-lbl">{{ 'landing.thisMonth' | translate }}</span>
             </div>
             <div class="hcard-stat">
               <span class="stat-val">312</span>
-              <span class="stat-lbl">Customers</span>
+              <span class="stat-lbl">{{ 'landing.customers' | translate }}</span>
             </div>
             <div class="hcard-stat">
               <span class="stat-val">4.9★</span>
-              <span class="stat-lbl">Rating</span>
+              <span class="stat-lbl">{{ 'landing.rating' | translate }}</span>
             </div>
           </div>
           <div class="hcard-bar">
             <div class="bar-label">
-              <span>Monthly Revenue</span>
+              <span>{{ 'landing.monthlyRevenue' | translate }}</span>
               <span class="bar-pct">+32%</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
           </div>
         </div>
 
-        <!-- Floating card 2 -->
         <div class="hero-card hero-card-sm glass-card" style="animation-delay:0.5s">
           <div class="notification-row">
             <div class="notif-icon">💰</div>
             <div>
-              <div class="notif-title">New sale!</div>
-              <div class="notif-body">StreamSnips — $49 clip package</div>
+              <div class="notif-title">{{ 'landing.newSale' | translate }}</div>
+              <div class="notif-body">StreamSnips — $49</div>
             </div>
-            <div class="notif-time">Just now</div>
+            <div class="notif-time">{{ 'landing.justNow' | translate }}</div>
           </div>
         </div>
 
-        <!-- Floating card 3 -->
         <div class="hero-card hero-card-xs glass-card" style="animation-delay:1s">
           <div class="mini-stat-row">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
             <span class="mini-stat-val">+128%</span>
-            <span class="mini-stat-lbl">earnings this week</span>
+            <span class="mini-stat-lbl">{{ 'landing.earningsWeek' | translate }}</span>
           </div>
         </div>
       </div>
@@ -119,18 +110,17 @@
 <div class="marquee-section">
   <div class="marquee-wrapper">
     <div class="marquee-track">
-      @for (stat of stats; track stat.label) {
+      @for (stat of stats; track stat.labelKey) {
         <div class="marquee-item">
           <span class="marquee-val">{{ stat.value }}</span>
-          <span class="marquee-lbl">{{ stat.label }}</span>
+          <span class="marquee-lbl">{{ stat.labelKey | translate }}</span>
         </div>
         <div class="marquee-sep">✦</div>
       }
-      <!-- Duplicate for seamless loop -->
-      @for (stat of stats; track stat.label + '_dup') {
+      @for (stat of stats; track stat.labelKey + '_dup') {
         <div class="marquee-item">
           <span class="marquee-val">{{ stat.value }}</span>
-          <span class="marquee-lbl">{{ stat.label }}</span>
+          <span class="marquee-lbl">{{ stat.labelKey | translate }}</span>
         </div>
         <div class="marquee-sep">✦</div>
       }
@@ -142,20 +132,20 @@
 <section class="section" id="features">
   <div class="container-xl">
     <div class="section-header">
-      <div class="badge badge-purple" style="margin:0 auto 16px">Platform Features</div>
+      <div class="badge badge-purple" style="margin:0 auto 16px">{{ 'landing.featuresBadge' | translate }}</div>
       <h2 class="section-title font-jakarta">
-        Everything you need to<br>
-        <span class="gradient-text">monetize your clips</span>
+        {{ 'landing.featuresTitle1' | translate }}<br>
+        <span class="gradient-text">{{ 'landing.featuresTitle2' | translate }}</span>
       </h2>
-      <p class="section-desc">One platform to sell services, build community, and grow your brand.</p>
+      <p class="section-desc">{{ 'landing.featuresDesc' | translate }}</p>
     </div>
 
     <div class="features-grid">
-      @for (feat of features; track feat.title) {
+      @for (feat of features; track feat.titleKey) {
         <div class="feature-card surface-card" [class]="'feat-' + feat.color">
           <div class="feat-icon" [class]="'icon-' + feat.color">{{ feat.icon }}</div>
-          <h3 class="feat-title">{{ feat.title }}</h3>
-          <p class="feat-desc">{{ feat.desc }}</p>
+          <h3 class="feat-title">{{ feat.titleKey | translate }}</h3>
+          <p class="feat-desc">{{ feat.descKey | translate }}</p>
           <div class="feat-arrow">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </div>
@@ -170,13 +160,13 @@
   <div class="container-xl">
     <div class="explore-header">
       <div>
-        <div class="badge badge-cyan" style="margin-bottom:12px">Top Creators</div>
+        <div class="badge badge-cyan" style="margin-bottom:12px">{{ 'landing.topCreatorsBadge' | translate }}</div>
         <h2 class="section-title font-jakarta">
-          Browse <span class="gradient-text">Clipper Services</span>
+          {{ 'landing.browseTitle1' | translate }} <span class="gradient-text">{{ 'landing.browseTitle2' | translate }}</span>
         </h2>
       </div>
       <a routerLink="/explore" class="btn-secondary">
-        View All Creators
+        {{ 'landing.viewAllCreators' | translate }}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -184,48 +174,65 @@
     <!-- Category Filters -->
     <div class="category-filters">
       @for (cat of categories; track cat) {
-        <button class="cat-btn" [class.active]="activeCategory === cat" (click)="setCategory(cat)">{{ cat }}</button>
+        <button class="cat-btn" [class.active]="activeCategory() === cat" (click)="setCategory(cat)">
+          {{ i18n.translateCategory(cat) }}
+        </button>
       }
     </div>
 
-    <!-- Creator Cards -->
-    <div class="creators-grid">
-      @for (creator of creators; track creator.name) {
-        <div class="creator-card surface-card">
-          <div class="cc-header">
-            <div class="cc-avatar" [style.background]="creator.avatarColor">
-              {{ creator.avatar }}
-              @if (creator.verified) {
-                <div class="verified-badge">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                </div>
-              }
-            </div>
-            <div class="cc-info">
-              <div class="cc-name">{{ creator.name }}</div>
-              <div class="cc-handle">{{ creator.handle }}</div>
-            </div>
-            <div class="badge" [class]="'badge-' + creator.tagColor">{{ creator.tag }}</div>
+    <!-- Live Product Cards -->
+    @if (loadingProducts()) {
+      <div class="creators-grid">
+        @for (n of [1, 2, 3, 4]; track n) {
+          <div class="creator-card surface-card" style="min-height: 220px; opacity: 0.55;">
+            <p class="cc-desc">{{ 'landing.loadingListings' | translate }}</p>
           </div>
-          <p class="cc-desc">{{ creator.desc }}</p>
-          <div class="cc-meta">
-            <div class="cc-rating">
-              <span class="stars">★★★★★</span>
-              <span class="rating-val">{{ creator.rating }}</span>
-              <span class="rating-count">({{ creator.reviews }})</span>
+        }
+      </div>
+    } @else if (filteredProducts().length === 0) {
+      <div class="surface-card" style="padding: 36px; text-align: center; color: var(--text-muted);">
+        {{ 'landing.noListingsInCat' | translate }}
+        <a routerLink="/explore" style="color: var(--primary-light);">{{ 'landing.browseAll' | translate }}</a>
+      </div>
+    } @else {
+      <div class="creators-grid">
+        @for (item of filteredProducts(); track item._id) {
+          <div class="creator-card surface-card">
+            <div class="cc-header">
+              <div class="cc-avatar" [style.background]="item.creator.avatarColor">
+                {{ item.creator.avatar }}
+                @if (item.creator.verified) {
+                  <div class="verified-badge">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                  </div>
+                }
+              </div>
+              <div class="cc-info">
+                <div class="cc-name">{{ item.title }}</div>
+                <div class="cc-handle">{{ item.creator.name }} · &#64;{{ item.creator.username }}</div>
+              </div>
+              <div class="badge" [class]="'badge-' + item.tagColor">{{ i18n.translateCategory(item.tag) }}</div>
             </div>
-            <span class="cc-sales">{{ creator.sales }}</span>
-          </div>
-          <div class="cc-footer">
-            <div class="cc-price">
-              <span class="price-val">{{ creator.price }}</span>
-              <span class="price-period">{{ creator.period }}</span>
+            <p class="cc-desc">{{ item.description }}</p>
+            <div class="cc-meta">
+              <div class="cc-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">{{ item.rating || ('landing.new' | translate) }}</span>
+                <span class="rating-count">({{ item.reviewsCount }})</span>
+              </div>
+              <span class="cc-sales">{{ item.salesCount }} {{ 'landing.sales' | translate }}</span>
             </div>
-            <button class="cc-cta btn-primary">Buy Now</button>
+            <div class="cc-footer">
+              <div class="cc-price">
+                <span class="price-val">${{ item.price }}</span>
+                <span class="price-period">{{ i18n.translatePeriod(item.period) }}</span>
+              </div>
+              <a [routerLink]="['/product', item._id]" class="cc-cta btn-primary">{{ 'landing.viewAndBuy' | translate }}</a>
+            </div>
           </div>
-        </div>
-      }
-    </div>
+        }
+      </div>
+    }
   </div>
 </section>
 
@@ -233,9 +240,9 @@
 <section class="section">
   <div class="container-xl">
     <div class="section-header">
-      <div class="badge badge-green" style="margin:0 auto 16px">Creator Stories</div>
+      <div class="badge badge-green" style="margin:0 auto 16px">{{ 'landing.storiesBadge' | translate }}</div>
       <h2 class="section-title font-jakarta">
-        Real creators,<br><span class="gradient-text-warm">real results</span>
+        {{ 'landing.storiesTitle1' | translate }}<br><span class="gradient-text-warm">{{ 'landing.storiesTitle2' | translate }}</span>
       </h2>
     </div>
     <div class="testimonials-grid">
@@ -244,12 +251,12 @@
           <div class="t-stars">
             @for (s of getStars(t.rating); track $index) { <span>★</span> }
           </div>
-          <p class="t-quote">"{{ t.quote }}"</p>
+          <p class="t-quote">"{{ i18n.lang() === 'ar' ? t.quoteAr : t.quoteEn }}"</p>
           <div class="t-author">
             <div class="t-avatar" [style.background]="t.color">{{ t.avatar }}</div>
             <div>
               <div class="t-name">{{ t.name }}</div>
-              <div class="t-role">{{ t.role }}</div>
+              <div class="t-role">{{ i18n.lang() === 'ar' ? t.roleAr : t.roleEn }}</div>
             </div>
           </div>
         </div>
@@ -262,35 +269,41 @@
 <section class="section" id="pricing">
   <div class="container-xl">
     <div class="section-header">
-      <div class="badge badge-purple" style="margin:0 auto 16px">Pricing</div>
+      <div class="badge badge-purple" style="margin:0 auto 16px">{{ 'landing.pricingBadge' | translate }}</div>
       <h2 class="section-title font-jakarta">
-        Simple, <span class="gradient-text">transparent</span> pricing
+        {{ 'landing.pricingTitle1' | translate }} <span class="gradient-text">{{ 'landing.pricingTitle2' | translate }}</span> {{ 'landing.pricingTitle3' | translate }}
       </h2>
-      <p class="section-desc">Start free. Scale as you grow. No hidden fees.</p>
+      <p class="section-desc">{{ 'landing.pricingDesc' | translate }}</p>
     </div>
 
     <div class="pricing-grid">
       @for (plan of plans; track plan.name) {
         <div class="pricing-card surface-card" [class.highlight]="plan.highlight">
           @if (plan.highlight) {
-            <div class="popular-badge">Most Popular</div>
+            <div class="popular-badge">{{ 'landing.mostPopular' | translate }}</div>
           }
-          <div class="plan-name">{{ plan.name }}</div>
+          <div class="plan-name">{{ i18n.translatePlan(plan.name) }}</div>
           <div class="plan-price">
             <span class="price-amount">{{ plan.price }}</span>
-            <span class="price-per">{{ plan.period }}</span>
+            <span class="price-per">{{ plan.periodKey | translate }}</span>
           </div>
-          <p class="plan-desc">{{ plan.desc }}</p>
+          <p class="plan-desc">{{ plan.descKey | translate }}</p>
           <ul class="plan-features">
-            @for (f of plan.features; track f) {
+            @for (f of (i18n.lang() === 'ar' ? plan.featuresAr : plan.featuresEn); track f) {
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
                 {{ f }}
               </li>
             }
           </ul>
-          <button class="plan-cta" [class.btn-primary]="plan.highlight" [class.btn-secondary]="!plan.highlight">
-            {{ plan.cta }}
+          <button
+            type="button"
+            class="plan-cta"
+            [class.btn-primary]="plan.highlight"
+            [class.btn-secondary]="!plan.highlight"
+            (click)="selectPlan(plan.name)"
+          >
+            {{ auth.currentUser()?.plan === plan.name ? ('landing.currentPlan' | translate) : (plan.ctaKey | translate) }}
           </button>
         </div>
       }
@@ -304,15 +317,15 @@
   <div class="container-xl">
     <div class="cta-content">
       <h2 class="cta-title font-jakarta">
-        Ready to turn your clips<br>into <span class="gradient-text">serious income?</span>
+        {{ 'landing.ctaTitle1' | translate }}<br>{{ 'landing.ctaTitle2' | translate }} <span class="gradient-text">{{ 'landing.ctaTitle3' | translate }}</span>
       </h2>
-      <p class="cta-desc">Join 12,000+ creators already building their business on SolView. It's free to start.</p>
+      <p class="cta-desc">{{ 'landing.ctaDesc' | translate }}</p>
       <div class="cta-btns">
-        <a routerLink="/dashboard" class="btn-primary cta-btn-main">
-          Start Selling Today
+        <a [routerLink]="auth.isAuthenticated() ? '/dashboard' : '/register'" class="btn-primary cta-btn-main">
+          {{ (auth.isAuthenticated() ? 'landing.goToDashboard' : 'landing.startSellingToday') | translate }}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a routerLink="/explore" class="btn-secondary">Explore First</a>
+        <a routerLink="/explore" class="btn-secondary">{{ 'landing.exploreFirst' | translate }}</a>
       </div>
     </div>
   </div>

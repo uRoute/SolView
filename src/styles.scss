@@ -5,9 +5,6 @@
    SolView — Global Design System
    ========================================================= */
 
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 /* ---- Dark Theme (default) ---- */
 :root,
 [data-theme="dark"] {
@@ -279,4 +276,57 @@ body {
   height: 1px;
   background: linear-gradient(to right, transparent, var(--border), transparent);
   margin: 0;
+}
+
+/* ---- Arabic / RTL Support ---- */
+[dir="rtl"] body,
+[dir="rtl"] .font-jakarta {
+  font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .nav-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .sidebar,
+[dir="rtl"] .admin-sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+[dir="rtl"] .nav-item,
+[dir="rtl"] .a-nav-item {
+  text-align: right;
+}
+
+[dir="rtl"] .sale-right,
+[dir="rtl"] .r-right {
+  text-align: left;
+}
+
+[dir="rtl"] .c-stats,
+[dir="rtl"] .rev-stars {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .toggle-pw {
+  right: auto;
+  left: 10px;
+}
+
+[dir="rtl"] .password-wrap input {
+  padding-right: 14px;
+  padding-left: 64px;
+}
+
+[dir="rtl"] .marquee-wrapper {
+  direction: ltr;
+}
+
+[dir="rtl"] .toast-stack {
+  right: auto;
+  left: 24px;
 }

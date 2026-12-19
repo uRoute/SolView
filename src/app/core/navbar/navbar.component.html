@@ -19,32 +19,54 @@
     <!-- Desktop Nav Links -->
     <ul class="nav-links">
       <li>
-        <a routerLink="/explore" routerLinkActive="active" class="nav-link">Explore</a>
+        <a routerLink="/explore" routerLinkActive="active" class="nav-link">{{ 'nav.explore' | translate }}</a>
       </li>
       <li>
-        <a href="#pricing" class="nav-link">Pricing</a>
+        <a routerLink="/" fragment="pricing" class="nav-link">{{ 'nav.pricing' | translate }}</a>
       </li>
-      <li>
-        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
-      </li>
-      <li>
-        <a href="#features" class="nav-link">For Creators</a>
-      </li>
+      @if (auth.isAuthenticated()) {
+        <li>
+          <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">{{ 'nav.dashboard' | translate }}</a>
+        </li>
+      }
+      @if (auth.isAdmin()) {
+        <li>
+          <a routerLink="/admin" routerLinkActive="active" class="nav-link nav-link-admin">{{ 'nav.adminPanel' | translate }}</a>
+        </li>
+      } @else {
+        <li>
+          <a routerLink="/" fragment="features" class="nav-link">{{ 'nav.forCreators' | translate }}</a>
+        </li>
+      }
     </ul>
 
     <!-- Right Actions -->
     <div class="nav-actions">
+      <!-- Language Switcher (EN / AR) -->
+      <button
+        type="button"
+        class="lang-toggle"
+        (click)="toggleLanguage()"
+        [attr.aria-label]="i18n.lang() === 'en' ? 'Switch to Arabic' : 'Switch to English'"
+        [title]="i18n.lang() === 'en' ? 'التبديل للعربية' : 'Switch to English'"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span>{{ 'nav.langSwitchLabel' | translate }}</span>
+      </button>
+
       <!-- Theme Toggle -->
-      <button class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'" title="Toggle theme">
+      <button class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? ('nav.switchLight' | translate) : ('nav.switchDark' | translate)" title="Toggle theme">
         <div class="toggle-track" [class.light]="!theme.isDark()">
           <div class="toggle-thumb">
             @if (theme.isDark()) {
-              <!-- Moon icon -->
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
               </svg>
             } @else {
-              <!-- Sun icon -->
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="12" r="5"/>
                 <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -61,13 +83,26 @@
         </div>
       </button>
 
-      <a href="#" class="btn-ghost">Sign In</a>
-      <a routerLink="/dashboard" class="btn-primary">
-        Get Started
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-      </a>
+      @if (auth.currentUser(); as user) {
+        <a [routerLink]="user.role === 'admin' ? '/admin' : '/dashboard'" class="user-pill">
+          <span class="user-avatar" [style.background]="user.avatarColor">{{ user.avatar }}</span>
+          <span class="user-meta">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-role" [class.admin]="user.role === 'admin'">
+              {{ (user.role === 'admin' ? 'role.admin' : 'role.user') | translate }}
+            </span>
+          </span>
+        </a>
+        <button type="button" class="btn-ghost" (click)="logout()">{{ 'nav.signOut' | translate }}</button>
+      } @else {
+        <a routerLink="/login" class="btn-ghost">{{ 'nav.signIn' | translate }}</a>
+        <a routerLink="/register" class="btn-primary">
+          {{ 'nav.getStarted' | translate }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      }
 
       <!-- Hamburger -->
       <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Toggle menu">
@@ -79,23 +114,43 @@
   <!-- Mobile Menu -->
   <div class="mobile-menu" [class.open]="menuOpen">
     <ul class="mobile-links">
-      <li><a routerLink="/explore" (click)="closeMenu()" class="mobile-link">Explore</a></li>
-      <li><a href="#pricing" (click)="closeMenu()" class="mobile-link">Pricing</a></li>
-      <li><a routerLink="/dashboard" (click)="closeMenu()" class="mobile-link">Dashboard</a></li>
-      <li><a href="#features" (click)="closeMenu()" class="mobile-link">For Creators</a></li>
+      <li><a routerLink="/explore" (click)="closeMenu()" class="mobile-link">{{ 'nav.explore' | translate }}</a></li>
+      <li><a routerLink="/" fragment="pricing" (click)="closeMenu()" class="mobile-link">{{ 'nav.pricing' | translate }}</a></li>
+      @if (auth.isAuthenticated()) {
+        <li><a routerLink="/dashboard" (click)="closeMenu()" class="mobile-link">{{ 'nav.dashboard' | translate }}</a></li>
+      }
+      @if (auth.isAdmin()) {
+        <li><a routerLink="/admin" (click)="closeMenu()" class="mobile-link mobile-admin">{{ 'nav.adminPanel' | translate }}</a></li>
+      } @else {
+        <li><a routerLink="/" fragment="features" (click)="closeMenu()" class="mobile-link">{{ 'nav.forCreators' | translate }}</a></li>
+      }
     </ul>
     <div class="mobile-actions">
+      <button type="button" class="theme-toggle-mobile" (click)="toggleLanguage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        {{ i18n.lang() === 'en' ? 'العربية (Arabic)' : 'English (الإنجليزية)' }}
+      </button>
       <button class="theme-toggle-mobile" (click)="theme.toggle()">
         @if (theme.isDark()) {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          Switch to Light Mode
+          {{ 'nav.switchLight' | translate }}
         } @else {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3" stroke-linecap="round"/><line x1="12" y1="21" x2="12" y2="23" stroke-linecap="round"/></svg>
-          Switch to Dark Mode
+          {{ 'nav.switchDark' | translate }}
         }
       </button>
-      <a href="#" class="btn-secondary w-full text-center">Sign In</a>
-      <a routerLink="/dashboard" (click)="closeMenu()" class="btn-primary w-full text-center">Get Started</a>
+      @if (auth.currentUser(); as user) {
+        <div class="mobile-user-info">
+          {{ 'nav.signedInAs' | translate }} <strong>{{ user.name }}</strong>
+          ({{ (user.role === 'admin' ? 'role.admin' : 'role.regularUser') | translate }})
+        </div>
+        <button type="button" class="btn-secondary w-full text-center" (click)="logout()">{{ 'nav.signOut' | translate }}</button>
+      } @else {
+        <a routerLink="/login" (click)="closeMenu()" class="btn-secondary w-full text-center">{{ 'nav.signIn' | translate }}</a>
+        <a routerLink="/register" (click)="closeMenu()" class="btn-primary w-full text-center">{{ 'nav.getStarted' | translate }}</a>
+      }
     </div>
   </div>
 </nav>

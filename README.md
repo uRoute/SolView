@@ -1,59 +1,82 @@
-# SolView
+# SolView — Full-Stack Clipper & Creator Marketplace (MEAN Stack)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.37.
+SolView is a full-stack marketplace for clippers and content creators built with **Angular 20**, **Node.js**, **Express.js**, and **MongoDB (Mongoose)**, featuring **JWT authentication** and **two user roles (`admin` and `user`)**.
 
-## Development server
+---
 
-To start a local development server, run:
+## Features & Role-Based Access
 
-```bash
-ng serve
+### Regular User (`role: 'user'`)
+- Sign up, sign in, and manage profile settings (display name, handle, bio, avatar color, subscription plan).
+- Browse, search, filter, and sort marketplace listings (`/explore`).
+- View listing details, submit star ratings & reviews, and purchase services/courses/communities (`/product/:id`).
+- Access the Creator Dashboard (`/dashboard`):
+  - Live earnings overview, 6-month revenue chart, and recent sales.
+  - Full CRUD for personal products (create, edit, publish/draft toggle, delete).
+  - Track both **My Sales** and **My Purchases**.
+  - Publish and like posts in the **Community Feed**.
+
+### Administrator (`role: 'admin'`)
+- All Regular User capabilities **plus** access to the dedicated **Admin Console (`/admin`)** protected by both Angular `adminGuard` and Express `authorize('admin')` middleware:
+  - **Platform Overview**: Total users (Regular vs Admin), total listings, GMV, platform fee revenue, 6-month volume chart, recent transactions.
+  - **User & Role Management**: Search/filter users, promote/demote roles (`user` ↔ `admin`), verify/unverify creators, suspend/activate accounts, delete users.
+  - **Product Moderation**: View all listings across creators, toggle Featured status, approve/archive listings, remove listings.
+  - **Orders & Refunds**: Inspect all platform orders and issue refunds.
+  - **Community Moderation**: Pin/unpin or delete any community post.
+
+---
+
+## Project Structure
+
+```text
+SolView/
+├── src/                        # Angular 20 Frontend
+│   └── app/
+│       ├── core/               # Auth, API services, guards, interceptor, navbar, footer, toast
+│       └── pages/              # Landing, Explore, Product Detail, Login, Register, Dashboard, Admin
+└── server/                     # Node.js + Express + MongoDB Backend
+    ├── config/db.js            # MongoDB connection
+    ├── models/                 # User, Product, Order, Review, CommunityPost
+    ├── middleware/             # JWT auth, RBAC authorize(), error handler
+    ├── controllers/            # Auth, Products, Orders, Community, Admin
+    ├── routes/                 # /api/auth, /api/products, /api/orders, /api/community, /api/admin
+    ├── app.js                  # Express application
+    ├── server.js               # Server entry point
+    └── seed.js                 # Database seeder with demo accounts & sample data
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Getting Started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 1. Configure MongoDB
+Make sure MongoDB is running locally on `mongodb://127.0.0.1:27017/solview`, or update `MONGODB_URI` in `server/.env` (for example with a MongoDB Atlas connection string).
 
+### 2. Install Dependencies
 ```bash
-ng generate component component-name
+npm install
+npm --prefix server install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### 3. Seed Sample Data & Demo Accounts
 ```bash
-ng generate --help
+npm run seed
 ```
 
-## Building
+This creates:
+- **Admin account:** `admin@solview.io` / `Admin123!`
+- **Regular user (Creator):** `kai@solview.io` / `User123!`
+- **Regular user (Buyer):** `alex@solview.io` / `User123!`
 
-To build the project run:
-
+### 4. Run Backend & Frontend
+Terminal 1 (Express API on `http://localhost:5000`):
 ```bash
-ng build
+npm run server:dev
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+Terminal 2 (Angular app on `http://localhost:4200`):
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Open `http://localhost:4200` in your browser.

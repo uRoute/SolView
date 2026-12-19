@@ -1,0 +1,304 @@
+<div class="admin-page">
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <div class="shield-icon">🛡️</div>
+      <div>
+        <div class="ab-title">{{ 'admin.console' | translate }}</div>
+        <div class="ab-sub">{{ 'admin.sub' | translate }}</div>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <button class="a-nav-item" [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">
+        <span>📊</span> {{ 'admin.overview' | translate }}
+      </button>
+      <button class="a-nav-item" [class.active]="activeTab() === 'users'" (click)="setTab('users')">
+        <span>👥</span> {{ 'admin.usersRoles' | translate }}
+      </button>
+      <button class="a-nav-item" [class.active]="activeTab() === 'products'" (click)="setTab('products')">
+        <span>📦</span> {{ 'admin.moderation' | translate }}
+      </button>
+      <button class="a-nav-item" [class.active]="activeTab() === 'orders'" (click)="setTab('orders')">
+        <span>💳</span> {{ 'admin.ordersRefunds' | translate }}
+      </button>
+      <a routerLink="/dashboard" class="a-nav-item creator-link">
+        <span>🎬</span> {{ 'admin.creatorDash' | translate }} {{ i18n.isRtl() ? '←' : '→' }}
+      </a>
+    </nav>
+
+    @if (auth.currentUser(); as admin) {
+      <div class="admin-foot">
+        <div class="af-avatar" [style.background]="admin.avatarColor">{{ admin.avatar }}</div>
+        <div>
+          <div class="af-name">{{ admin.name }}</div>
+          <span class="badge badge-admin">{{ 'role.administrator' | translate }}</span>
+        </div>
+      </div>
+    }
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <div class="mobile-admin-tabs">
+      <button [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">{{ 'dash.overview' | translate }}</button>
+      <button [class.active]="activeTab() === 'users'" (click)="setTab('users')">{{ 'admin.usersRoles' | translate }}</button>
+      <button [class.active]="activeTab() === 'products'" (click)="setTab('products')">{{ 'admin.moderation' | translate }}</button>
+      <button [class.active]="activeTab() === 'orders'" (click)="setTab('orders')">{{ 'admin.ordersRefunds' | translate }}</button>
+    </div>
+
+    <header class="admin-topbar">
+      <div>
+        <h1 class="font-jakarta">
+          @if (activeTab() === 'overview') { {{ 'admin.overview' | translate }} }
+          @if (activeTab() === 'users') { {{ 'admin.userMgmtTitle' | translate }} }
+          @if (activeTab() === 'products') { {{ 'admin.modTitle' | translate }} }
+          @if (activeTab() === 'orders') { {{ 'admin.txTitle' | translate }} }
+        </h1>
+        <p>{{ 'admin.subtitle' | translate }}</p>
+      </div>
+      <span class="badge badge-admin">{{ 'admin.accessOnly' | translate }}</span>
+    </header>
+
+    <!-- OVERVIEW TAB -->
+    @if (activeTab() === 'overview' && overview(); as ov) {
+      <div class="kpi-grid">
+        <div class="kpi-card surface-card">
+          <div class="kpi-lbl">{{ 'admin.totalUsers' | translate }}</div>
+          <div class="kpi-val">{{ ov.metrics.totalUsers }}</div>
+          <div class="kpi-sub">{{ ov.metrics.regularUserCount }} {{ 'admin.regular' | translate }} · {{ ov.metrics.adminCount }} {{ 'role.admin' | translate }}</div>
+        </div>
+        <div class="kpi-card surface-card">
+          <div class="kpi-lbl">{{ 'admin.listings' | translate }}</div>
+          <div class="kpi-val">{{ ov.metrics.totalProducts }}</div>
+          <div class="kpi-sub">{{ ov.metrics.activeProducts }} {{ 'admin.activeListings' | translate }}</div>
+        </div>
+        <div class="kpi-card surface-card">
+          <div class="kpi-lbl">{{ 'admin.totalGmv' | translate }}</div>
+          <div class="kpi-val">${{ ov.metrics.totalGMV | number: '1.0-2' }}</div>
+          <div class="kpi-sub">{{ ov.metrics.completedOrders }} {{ 'admin.completedOrders' | translate }}</div>
+        </div>
+        <div class="kpi-card surface-card">
+          <div class="kpi-lbl">{{ 'admin.platformRevenue' | translate }}</div>
+          <div class="kpi-val accent-green">${{ ov.metrics.platformRevenue | number: '1.0-2' }}</div>
+          <div class="kpi-sub">{{ ov.metrics.refundedOrders }} {{ 'admin.refunded' | translate }}</div>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="surface-card chart-box">
+          <div class="box-head">
+            <h3>{{ 'admin.monthlyVolume' | translate }}</h3>
+            <span class="badge badge-purple">{{ 'admin.last6Months' | translate }}</span>
+          </div>
+          <div class="bar-chart">
+            @for (m of ov.monthlyVolume; track m.month) {
+              <div class="bar-col">
+                <div class="bar-wrap">
+                  <div class="bar" [style.height.%]="getBarHeight(m.gmv)" [title]="'$' + m.gmv">
+                    <span class="bar-tip">${{ m.gmv }}</span>
+                  </div>
+                </div>
+                <span class="bar-lbl">{{ m.month }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="surface-card recent-box">
+          <div class="box-head">
+            <h3>{{ 'admin.recentOrders' | translate }}</h3>
+            <button type="button" class="link-btn" (click)="setTab('orders')">{{ 'dash.viewAll' | translate }}</button>
+          </div>
+          <div class="recent-list">
+            @for (o of ov.recentOrders; track o._id) {
+              <div class="recent-row">
+                <div>
+                  <div class="r-title">{{ o.productTitleSnapshot }}</div>
+                  <div class="r-sub">{{ o.buyer.name }} {{ i18n.isRtl() ? '←' : '→' }} {{ o.seller.name }}</div>
+                </div>
+                <div class="r-right">
+                  <div class="r-amt">${{ o.amount }}</div>
+                  <div class="r-fee">{{ 'admin.fee' | translate }} ${{ o.platformFee }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- USERS TAB -->
+    @if (activeTab() === 'users') {
+      <div class="filter-bar">
+        <input
+          type="text"
+          [(ngModel)]="userSearch"
+          (ngModelChange)="loadUsers()"
+          [placeholder]="'admin.searchUsers' | translate"
+          class="filter-input"
+        />
+        <select [(ngModel)]="userRoleFilter" (ngModelChange)="loadUsers()" class="filter-select">
+          <option value="all">{{ 'admin.allRoles' | translate }}</option>
+          <option value="user">{{ 'admin.regularUsers' | translate }}</option>
+          <option value="admin">{{ 'admin.admins' | translate }}</option>
+        </select>
+        <select [(ngModel)]="userStatusFilter" (ngModelChange)="loadUsers()" class="filter-select">
+          <option value="all">{{ 'admin.allStatuses' | translate }}</option>
+          <option value="active">{{ 'admin.activeStatus' | translate }}</option>
+          <option value="suspended">{{ 'admin.suspendedStatus' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="data-table surface-card">
+        <div class="t-row t-head user-cols">
+          <span>{{ 'admin.colUser' | translate }}</span>
+          <span>{{ 'admin.colRole' | translate }}</span>
+          <span>{{ 'admin.colPlan' | translate }}</span>
+          <span>{{ 'dash.colStatus' | translate }}</span>
+          <span>{{ 'dash.colActions' | translate }}</span>
+        </div>
+        @for (u of users(); track u._id) {
+          <div class="t-row user-cols">
+            <span class="u-cell">
+              <span class="u-av" [style.background]="u.avatarColor">{{ u.avatar }}</span>
+              <span>
+                <strong>{{ u.name }}</strong>
+                @if (u.verified) { <span class="v-tag" [title]="'detail.verified' | translate">✓</span> }
+                <small>{{ u.email }}</small>
+              </span>
+            </span>
+            <span>
+              <span class="badge" [class.badge-admin]="u.role === 'admin'" [class.badge-purple]="u.role === 'user'">
+                {{ (u.role === 'admin' ? 'role.admin' : 'role.user') | translate }}
+              </span>
+            </span>
+            <span>{{ i18n.translatePlan(u.plan) }}</span>
+            <span>
+              <span class="pill" [class.ok]="u.status === 'active'" [class.warn]="u.status === 'suspended'">
+                {{ i18n.translateStatus(u.status) }}
+              </span>
+            </span>
+            <span class="actions-cell">
+              <button type="button" class="sm-btn" (click)="toggleVerified(u)">
+                {{ (u.verified ? 'admin.unverify' : 'admin.verify') | translate }}
+              </button>
+              @if (!isSelf(u)) {
+                <button type="button" class="sm-btn" (click)="toggleRole(u)">
+                  {{ (u.role === 'admin' ? 'admin.makeUser' : 'admin.makeAdmin') | translate }}
+                </button>
+                <button type="button" class="sm-btn" (click)="toggleStatus(u)">
+                  {{ (u.status === 'active' ? 'admin.suspend' : 'admin.activate') | translate }}
+                </button>
+                <button type="button" class="sm-btn danger" (click)="deleteUser(u)">{{ 'dash.delete' | translate }}</button>
+              } @else {
+                <span class="self-tag">{{ 'admin.you' | translate }}</span>
+              }
+            </span>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- PRODUCTS TAB -->
+    @if (activeTab() === 'products') {
+      <div class="filter-bar">
+        <input
+          type="text"
+          [(ngModel)]="productSearch"
+          (ngModelChange)="loadProducts()"
+          [placeholder]="'admin.searchProducts' | translate"
+          class="filter-input"
+        />
+        <select [(ngModel)]="productStatusFilter" (ngModelChange)="loadProducts()" class="filter-select">
+          <option value="all">{{ 'admin.allStatuses' | translate }}</option>
+          <option value="active">{{ 'status.active' | translate }}</option>
+          <option value="draft">{{ 'status.draft' | translate }}</option>
+          <option value="archived">{{ 'status.archived' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="data-table surface-card">
+        <div class="t-row t-head prod-cols">
+          <span>{{ 'admin.colListing' | translate }}</span>
+          <span>{{ 'dash.colCreator' | translate }}</span>
+          <span>{{ 'dash.colPrice' | translate }}</span>
+          <span>{{ 'dash.colStatus' | translate }}</span>
+          <span>{{ 'admin.colModeration' | translate }}</span>
+        </div>
+        @for (p of products(); track p._id) {
+          <div class="t-row prod-cols">
+            <span>
+              <a [routerLink]="['/product', p._id]" class="listing-link">{{ p.title }}</a>
+              <small class="sub-line">{{ i18n.translateCategory(p.category) }} · {{ i18n.translateType(p.type) }} @if (p.featured) { · ★ {{ 'detail.featured' | translate }} }</small>
+            </span>
+            <span>{{ p.creator.name }}</span>
+            <span><strong>${{ p.price }}</strong>{{ i18n.translatePeriod(p.period) }}</span>
+            <span>
+              <span class="pill" [class.ok]="p.status === 'active'" [class.warn]="p.status !== 'active'">
+                {{ i18n.translateStatus(p.status) }}
+              </span>
+            </span>
+            <span class="actions-cell">
+              <button type="button" class="sm-btn" (click)="toggleFeatured(p)">
+                {{ (p.featured ? 'admin.unfeature' : 'admin.feature') | translate }}
+              </button>
+              @if (p.status !== 'active') {
+                <button type="button" class="sm-btn" (click)="setProductStatus(p, 'active')">{{ 'admin.approve' | translate }}</button>
+              } @else {
+                <button type="button" class="sm-btn" (click)="setProductStatus(p, 'archived')">{{ 'admin.archive' | translate }}</button>
+              }
+              <button type="button" class="sm-btn danger" (click)="deleteProduct(p)">{{ 'dash.delete' | translate }}</button>
+            </span>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- ORDERS TAB -->
+    @if (activeTab() === 'orders') {
+      <div class="filter-bar">
+        <select [(ngModel)]="orderStatusFilter" (ngModelChange)="loadOrders()" class="filter-select">
+          <option value="all">{{ 'admin.allOrders' | translate }}</option>
+          <option value="completed">{{ 'admin.completedStatus' | translate }}</option>
+          <option value="refunded">{{ 'admin.refundedStatus' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="data-table surface-card">
+        <div class="t-row t-head order-cols">
+          <span>{{ 'admin.colListing' | translate }}</span>
+          <span>{{ 'admin.colBuyerSeller' | translate }}</span>
+          <span>{{ 'admin.colGrossFee' | translate }}</span>
+          <span>{{ 'dash.colStatus' | translate }}</span>
+          <span>{{ 'admin.colAction' | translate }}</span>
+        </div>
+        @for (o of orders(); track o._id) {
+          <div class="t-row order-cols">
+            <span>
+              <strong>{{ o.productTitleSnapshot }}</strong>
+              <small class="sub-line">{{ o.createdAt | date: 'mediumDate' }}</small>
+            </span>
+            <span>{{ o.buyer.name }} {{ i18n.isRtl() ? '←' : '→' }} {{ o.seller.name }}</span>
+            <span>
+              <strong>${{ o.amount }}</strong>
+              <small class="sub-line">{{ 'admin.fee' | translate }} ${{ o.platformFee }} · {{ 'dash.net' | translate }}: ${{ o.netAmount }}</small>
+            </span>
+            <span>
+              <span class="pill" [class.ok]="o.status === 'completed'" [class.warn]="o.status === 'refunded'">
+                {{ i18n.translateStatus(o.status) }}
+              </span>
+            </span>
+            <span class="actions-cell">
+              @if (o.status !== 'refunded') {
+                <button type="button" class="sm-btn danger" (click)="refundOrder(o)">{{ 'admin.refund' | translate }}</button>
+              } @else {
+                <span class="self-tag">{{ 'admin.refunded' | translate }}</span>
+              }
+            </span>
+          </div>
+        }
+      </div>
+    }
+  </main>
+</div>
